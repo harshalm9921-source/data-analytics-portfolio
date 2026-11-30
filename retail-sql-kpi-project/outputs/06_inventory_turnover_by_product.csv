@@ -1,0 +1,41 @@
+product_id,product_name,category,cogs,avg_inventory_value,inventory_turnover,days_of_inventory,movement_flag,turnover_rank
+P006,Poha 500g,Grocery,2206686.0,509549.0,4.33,84.5,Slow moving,40
+P026,Shampoo 340ml,Personal Care,958975.0,218136.0,4.4,83.3,Slow moving,39
+P003,Toor Dal 1kg,Grocery,810535.0,181158.0,4.47,81.8,Slow moving,37
+P025,Bath Soap 4-pack,Personal Care,2043878.0,457149.0,4.47,81.9,Slow moving,38
+P015,Lemon Soda 750ml,Beverages,520244.0,116219.0,4.48,81.8,Slow moving,36
+P036,Toilet Cleaner 500ml,Home Care,621749.0,135334.0,4.59,79.7,Slow moving,35
+P027,Toothpaste 200g,Personal Care,2335376.0,507770.0,4.6,79.6,Slow moving,34
+P001,Basmati Rice 5kg,Grocery,2443038.0,77818.0,31.39,11.7,Fast moving,33
+P014,Health Drink 500g,Beverages,1855812.0,58500.0,31.72,11.5,Fast moving,32
+P030,Body Lotion 400ml,Personal Care,576283.0,18153.0,31.75,11.5,Fast moving,31
+P035,Floor Cleaner 1L,Home Care,286592.0,9006.0,31.82,11.5,Fast moving,30
+P021,Instant Noodles 4-pack,Snacks,356419.0,11188.0,31.86,11.5,Fast moving,29
+P017,Potato Chips 100g,Snacks,201330.0,6314.0,31.88,11.5,Fast moving,28
+P018,Namkeen Mix 400g,Snacks,378468.0,11865.0,31.9,11.5,Fast moving,27
+P032,Talcum Powder 300g,Personal Care,1455605.0,45529.0,31.97,11.4,Fast moving,26
+P002,Wheat Atta 10kg,Grocery,2847257.0,88841.0,32.05,11.4,Fast moving,25
+P016,Green Tea 25 bags,Beverages,1850009.0,57526.0,32.16,11.4,Fast moving,24
+P022,Chocolate Bar 50g,Snacks,729037.0,22652.0,32.18,11.4,Fast moving,23
+P038,Glass Cleaner 500ml,Home Care,344055.0,10688.0,32.19,11.4,Fast moving,22
+P033,Detergent Powder 1kg,Home Care,666519.0,20693.0,32.21,11.4,Fast moving,20
+P023,Roasted Peanuts 200g,Snacks,661526.0,20540.0,32.21,11.4,Fast moving,21
+P037,Liquid Detergent 1L,Home Care,1852363.0,57353.0,32.3,11.3,Fast moving,18
+P031,Deodorant 150ml,Personal Care,1950960.0,60405.0,32.3,11.3,Fast moving,19
+P040,Garbage Bags 30s,Home Care,1066904.0,32996.0,32.33,11.3,Fast moving,16
+P019,Cream Biscuits 300g,Snacks,151703.0,4693.0,32.33,11.3,Fast moving,17
+P029,Face Wash 100ml,Personal Care,1304558.0,40225.0,32.43,11.3,Fast moving,15
+P009,Tea Powder 500g,Beverages,1701388.0,52333.0,32.51,11.3,Fast moving,14
+P024,Rusk 300g,Snacks,406184.0,12360.0,32.86,11.1,Fast moving,13
+P004,Sugar 1kg,Grocery,1954709.0,59463.0,32.87,11.1,Fast moving,12
+P020,Cookies 250g,Snacks,199242.0,6049.0,32.94,11.1,Fast moving,11
+P011,Mango Drink 1L,Beverages,2466173.0,74818.0,32.96,11.1,Fast moving,10
+P039,Mosquito Coil 10s,Home Care,579343.0,17508.0,33.09,11.1,Fast moving,9
+P007,Besan 1kg,Grocery,1892327.0,56748.0,33.35,11.0,Fast moving,8
+P012,Cola 2L,Beverages,1099927.0,7217.0,152.4,2.4,Fast moving,7
+P013,Packaged Water 1L,Beverages,1837331.0,11719.0,156.78,2.3,Fast moving,6
+P008,Salt 1kg,Grocery,1235587.0,7744.0,159.54,2.3,Fast moving,5
+P010,Instant Coffee 100g,Beverages,1457622.0,8920.0,163.4,2.2,Fast moving,4
+P005,Sunflower Oil 1L,Grocery,616899.0,3768.0,163.72,2.2,Fast moving,3
+P028,Hair Oil 300ml,Personal Care,1066785.0,6466.0,165.0,2.2,Fast moving,2
+P034,Dishwash Bar 3-pack,Home Care,878538.0,5311.0,165.4,2.2,Fast moving,1

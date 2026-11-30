@@ -1,0 +1,5 @@
+discount_band,sale_lines,avg_units_per_line,net_revenue,gross_profit,profit_margin_pct
+1. No discount,47024,4.98,49914601.0,13049555.0,26.14
+2. 1-10%,5718,5.23,5938487.0,1207217.0,20.33
+3. 11-20%,5682,4.98,3985635.0,516509.0,12.96
+4. Above 20%,7818,4.79,2798147.0,-4348.0,-0.16

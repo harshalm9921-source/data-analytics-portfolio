@@ -1,0 +1,11 @@
+product_id,product_name,category,stockout_days,stockout_rate_pct
+P008,Salt 1kg,Grocery,855,46.72
+P010,Instant Coffee 100g,Beverages,837,45.74
+P005,Sunflower Oil 1L,Grocery,788,43.06
+P028,Hair Oil 300ml,Personal Care,783,42.79
+P034,Dishwash Bar 3-pack,Home Care,764,41.75
+P013,Packaged Water 1L,Beverages,709,38.74
+P012,Cola 2L,Beverages,638,34.86
+P016,Green Tea 25 bags,Beverages,14,0.77
+P032,Talcum Powder 300g,Personal Care,11,0.6
+P004,Sugar 1kg,Grocery,10,0.55

@@ -1,0 +1,6 @@
+store_id,store_name,product_days,stockout_days,stockout_rate_pct,worst_rank
+S01,Pune Central,14640,1288,8.8,1
+S04,Nagpur City,14640,1282,8.76,2
+S05,Dhule Market,14640,1107,7.56,3
+S03,Mumbai West,14640,1024,6.99,4
+S02,Nashik Road,14640,840,5.74,5

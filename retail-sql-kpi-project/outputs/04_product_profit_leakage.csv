@@ -1,0 +1,6 @@
+product_id,product_name,category,avg_discount_pct,net_revenue,gross_profit,profit_margin_pct,profit_lost_to_discount
+P038,Glass Cleaner 500ml,Home Care,27.4,335105.0,-8950.0,-2.67,125907.0
+P035,Floor Cleaner 1L,Home Care,27.4,286132.0,-460.0,-0.16,107738.0
+P024,Rusk 300g,Snacks,27.6,412329.0,6145.0,1.49,157792.0
+P033,Detergent Powder 1kg,Home Care,27.3,679079.0,12559.0,1.85,254969.0
+P017,Potato Chips 100g,Snacks,27.4,207743.0,6413.0,3.09,79159.0

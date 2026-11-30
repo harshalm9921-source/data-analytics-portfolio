@@ -1,0 +1,6 @@
+store_id,store_name,net_revenue,profit_margin_pct,inventory_turnover,stockout_rate_pct,revenue_rank
+S03,Mumbai West,16320989.0,24.71,14.76,6.99,1
+S01,Pune Central,16248603.0,24.16,16.23,8.8,2
+S02,Nashik Road,12128884.0,22.4,16.45,5.74,3
+S04,Nagpur City,10077644.0,22.7,14.38,8.76,4
+S05,Dhule Market,7860750.0,22.98,14.95,7.56,5
