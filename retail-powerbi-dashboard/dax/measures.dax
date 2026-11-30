@@ -1,0 +1,192 @@
+// =====================================================================
+// Retail Sales, Profitability & Inventory Dashboard - DAX
+// Create every measure in an empty table called  _Measures
+// (Home > Enter data > name it _Measures > Load).
+// Format shown after each measure: set it in Measure tools > Format.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// CALCULATED COLUMN (not a measure): create it IN the fact_sales table
+// Table view > select fact_sales > Table tools > New column
+// ---------------------------------------------------------------------
+Discount Band =
+SWITCH (
+    TRUE (),
+    fact_sales[discount_pct] = 0, "1. No discount",
+    fact_sales[discount_pct] <= 0.10, "2. 1-10%",
+    fact_sales[discount_pct] <= 0.20, "3. 11-20%",
+    "4. Above 20%"
+)
+
+
+// =====================================================================
+// 1. SALES & PROFIT
+// =====================================================================
+
+Units Sold =
+SUM ( fact_sales[quantity] )
+// Format: Whole number, thousands separator
+
+Gross Sales =
+SUMX ( fact_sales, fact_sales[quantity] * fact_sales[unit_price] )
+// Format: Currency (₹), 0 decimals
+
+Net Revenue =
+SUMX (
+    fact_sales,
+    fact_sales[quantity] * fact_sales[unit_price] * ( 1 - fact_sales[discount_pct] )
+)
+// Format: Currency (₹), 0 decimals
+
+Discount Amount =
+[Gross Sales] - [Net Revenue]
+// Format: Currency (₹), 0 decimals
+
+Discount % of Sales =
+DIVIDE ( [Discount Amount], [Gross Sales] )
+// Format: Percentage, 1 decimal
+
+COGS =
+SUMX ( fact_sales, fact_sales[quantity] * fact_sales[unit_cost] )
+// Format: Currency (₹), 0 decimals
+
+Gross Profit =
+[Net Revenue] - [COGS]
+// Format: Currency (₹), 0 decimals
+
+Profit Margin % =
+DIVIDE ( [Gross Profit], [Net Revenue] )
+// Format: Percentage, 2 decimals
+
+
+// =====================================================================
+// 2. TIME INTELLIGENCE  (needs dim_date marked as the date table)
+// =====================================================================
+
+Net Revenue PM =
+CALCULATE ( [Net Revenue], DATEADD ( dim_date[Date], -1, MONTH ) )
+// PM = previous month. Format: Currency (₹), 0 decimals
+
+Revenue MoM % =
+DIVIDE ( [Net Revenue] - [Net Revenue PM], [Net Revenue PM] )
+// Month-on-month growth. Format: Percentage, 1 decimal
+
+Profit Margin PM =
+CALCULATE ( [Profit Margin %], DATEADD ( dim_date[Date], -1, MONTH ) )
+// Format: Percentage, 2 decimals
+
+Margin Change vs PM =
+IF ( NOT ISBLANK ( [Profit Margin PM] ), [Profit Margin %] - [Profit Margin PM] )
+// Percentage points. Format: Percentage, 2 decimals
+
+Net Revenue YTD =
+TOTALYTD ( [Net Revenue], dim_date[Date] )
+// Year to date. Format: Currency (₹), 0 decimals
+
+
+// =====================================================================
+// 3. RANKING & SHARE
+// =====================================================================
+
+Revenue Share % =
+DIVIDE ( [Net Revenue], CALCULATE ( [Net Revenue], ALLSELECTED () ) )
+// Share of the total shown in the visual. Format: Percentage, 1 decimal
+
+Product Revenue Rank =
+IF (
+    HASONEVALUE ( dim_product[product_name] ),
+    RANKX ( ALLSELECTED ( dim_product[product_name] ), [Net Revenue] )
+)
+// Format: Whole number
+
+
+// =====================================================================
+// 4. PROFIT LEAKAGE  (products with margin below 5%)
+// =====================================================================
+
+Leakage Products =
+COUNTROWS (
+    FILTER (
+        VALUES ( dim_product[product_id] ),
+        NOT ISBLANK ( [Net Revenue] ) && [Profit Margin %] < 0.05
+    )
+)
+// Format: Whole number
+
+Discount Lost on Leakage Products =
+SUMX (
+    FILTER (
+        VALUES ( dim_product[product_id] ),
+        NOT ISBLANK ( [Net Revenue] ) && [Profit Margin %] < 0.05
+    ),
+    [Discount Amount]
+)
+// Discount given on the products that hardly make profit. Format: Currency (₹), 0 decimals
+
+
+// =====================================================================
+// 5. INVENTORY
+// =====================================================================
+
+Avg Inventory Value =
+AVERAGEX (
+    VALUES ( dim_date[Date] ),
+    CALCULATE (
+        SUMX ( fact_inventory, fact_inventory[closing_stock] * RELATED ( dim_product[unit_cost] ) )
+    )
+)
+// Average value of stock on hand per day (at cost). Format: Currency (₹), 0 decimals
+
+Inventory Turnover =
+DIVIDE ( [COGS], [Avg Inventory Value] )
+// How many times stock is sold and replaced in the selected period. Format: Decimal, 2 decimals
+
+Days in Period =
+COUNTROWS ( VALUES ( dim_date[Date] ) )
+// Format: Whole number
+
+Days of Inventory =
+DIVIDE ( [Days in Period], [Inventory Turnover] )
+// Days the average stock would last. Format: Decimal, 1 decimal
+
+Movement Flag =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [Inventory Turnover] ), BLANK (),
+    [Inventory Turnover] < 6, "Slow moving",
+    [Inventory Turnover] > 20, "Fast moving",
+    "Normal"
+)
+// Use with the full year selected (thresholds are yearly turnover)
+
+Days of Supply =
+DIVIDE ( AVERAGE ( fact_inventory[closing_stock] ), AVERAGE ( fact_inventory[sold_qty] ) )
+// Average stock / average units sold per day. Format: Decimal, 0 decimals
+
+Excess Stock Value =
+SUMX (
+    FILTER (
+        CROSSJOIN ( VALUES ( dim_store[store_id] ), VALUES ( dim_product[product_id] ) ),
+        [Days of Supply] > 60
+    ),
+    [Avg Inventory Value]
+)
+// Stock value of product-store pairs holding more than 60 days of supply. Format: Currency (₹), 0 decimals
+
+
+// =====================================================================
+// 6. STOCKOUTS
+// =====================================================================
+
+Product-Days =
+COUNTROWS ( fact_inventory )
+// Format: Whole number
+
+Stockout Days =
+CALCULATE ( COUNTROWS ( fact_inventory ), fact_inventory[closing_stock] = 0 )
+// Format: Whole number
+
+Stockout Rate % =
+DIVIDE ( [Stockout Days], [Product-Days] )
+// Format: Percentage, 2 decimals
