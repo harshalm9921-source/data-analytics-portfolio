@@ -1,0 +1,41 @@
+product_id,product_name,category,unit_price,unit_cost
+P001,Basmati Rice 5kg,Grocery,512.0,442.82
+P002,Wheat Atta 10kg,Grocery,564.0,476.13
+P003,Toor Dal 1kg,Grocery,97.0,79.73
+P004,Sugar 1kg,Grocery,504.0,421.91
+P005,Sunflower Oil 1L,Grocery,118.0,101.95
+P006,Poha 500g,Grocery,266.0,219.68
+P007,Besan 1kg,Grocery,433.0,361.2
+P008,Salt 1kg,Grocery,310.0,273.36
+P009,Tea Powder 500g,Beverages,258.0,204.42
+P010,Instant Coffee 100g,Beverages,376.0,272.3
+P011,Mango Drink 1L,Beverages,346.0,262.08
+P012,Cola 2L,Beverages,437.0,302.76
+P013,Packaged Water 1L,Beverages,355.0,275.71
+P014,Health Drink 500g,Beverages,221.0,175.64
+P015,Lemon Soda 750ml,Beverages,86.0,61.75
+P016,Green Tea 25 bags,Beverages,340.0,232.53
+P017,Potato Chips 100g,Snacks,46.0,32.28
+P018,Namkeen Mix 400g,Snacks,62.0,44.97
+P019,Cream Biscuits 300g,Snacks,24.0,16.52
+P020,Cookies 250g,Snacks,35.0,23.2
+P021,Instant Noodles 4-pack,Snacks,58.0,37.22
+P022,Chocolate Bar 50g,Snacks,87.0,61.72
+P023,Roasted Peanuts 200g,Snacks,102.0,65.83
+P024,Rusk 300g,Snacks,53.0,37.76
+P025,Bath Soap 4-pack,Personal Care,292.0,199.5
+P026,Shampoo 340ml,Personal Care,128.0,89.49
+P027,Toothpaste 200g,Personal Care,328.0,203.43
+P028,Hair Oil 300ml,Personal Care,300.0,181.89
+P029,Face Wash 100ml,Personal Care,216.0,136.46
+P030,Body Lotion 400ml,Personal Care,108.0,74.12
+P031,Deodorant 150ml,Personal Care,287.0,184.68
+P032,Talcum Powder 300g,Personal Care,252.0,153.27
+P033,Detergent Powder 1kg,Home Care,201.0,143.43
+P034,Dishwash Bar 3-pack,Home Care,181.0,134.58
+P035,Floor Cleaner 1L,Home Care,38.0,27.65
+P036,Toilet Cleaner 500ml,Home Care,88.0,64.33
+P037,Liquid Detergent 1L,Home Care,260.0,195.5
+P038,Glass Cleaner 500ml,Home Care,46.0,34.33
+P039,Mosquito Coil 10s,Home Care,109.0,76.36
+P040,Garbage Bags 30s,Home Care,180.0,123.47
