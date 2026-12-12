@@ -4,6 +4,10 @@ A console-based bus ticket booking app for a made-up transport company, **SwiftT
 
 **Tools:** Python 3 (standard library only: `json`, `os`)
 
+![Bus reservation demo](demo/demo.gif)
+
+30-second demo video: [Bus_Reservation_Demo.mp4](demo/Bus_Reservation_Demo.mp4)
+
 ## The problem
 
 When bookings are kept by hand, the same seat can be sold twice, fares get calculated wrongly and booking records get lost. This program fixes those problems.
