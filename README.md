@@ -38,6 +38,11 @@ Compares three models on 30,000 real customers. The riskiest 20% of customers in
 
 ![Default rate by risk group](credit-default-ml/charts/03_default_by_risk_group.png)
 
+### 5. [UPI payments report](upi-excel-report/) – Excel
+A monthly report on 32 months of real NPCI data, with a month picker, growth formulas and charts. Growth is slowing: 31.9% in April to November 2025, and 22.8% in the same months of 2026.
+
+![UPI payments dashboard in Excel](upi-excel-report/dashboard.png)
+
 ### Other: [Bus reservation system](python-bus-reservation/) – Python
 A small console app I built to practise classes, file handling and input checks.
 
@@ -47,6 +52,7 @@ A small console app I built to practise classes, file handling and input checks.
 |---|---|
 | SQL: CTEs, `LAG`, `RANK`, joins | [KPI queries](retail-sql-kpi-project/sql/kpis/) |
 | Python: Pandas, Matplotlib, Seaborn, scikit-learn | [Notebook](retail-python-eda-forecast/retail_cleaning_eda_forecast.ipynb) |
+| Excel: `SUMIFS`, `INDEX`/`MATCH`, drop-down lists, charts | [Workbook](upi-excel-report/) |
 | Machine learning: classification, cross-validation | [Notebook](credit-default-ml/credit_default_ml.ipynb) |
 | Power BI, data modelling and DAX | [Dashboard](retail-powerbi-dashboard/) and [measures](retail-powerbi-dashboard/dax/measures.dax) |
 
