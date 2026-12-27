@@ -45,7 +45,8 @@ avg_val, turn, doi, so = inv_kpis(inv, tot["COGS"])
 # excess stock value
 ps = inv.groupby(["store_id", "product_id"]).agg(avg_stock=("closing_stock", "mean"), avg_sold=("sold_qty", "mean"),
                                                 avg_value=("value", "mean"))
-excess = ps[ps.avg_stock / ps.avg_sold > 60].avg_value.sum()
+dos = ps.avg_stock / ps.avg_sold  # days of supply; only the part above 60 days is excess
+excess = (ps.avg_value * (1 - 60 / dos))[dos > 60].sum()
 pp = s.groupby("product_id").apply(kpis, include_groups=False)
 leak = pp[pp["Profit Margin %"] < 5]
 
