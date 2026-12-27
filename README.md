@@ -8,7 +8,7 @@ I use SQL, Python and Power BI to answer business questions about sales, profit 
 
 ## What I found
 
-One year of sales and stock data for a 5-store retail chain: 66,000+ sales rows and 73,000+ daily stock rows. The data is synthetic (made for practice), not from a real company.
+One year of sales and stock data for a 5-store retail chain: 66,000+ sales rows and 73,000+ daily stock rows. This retail data is synthetic (made for practice), not from a real company.
 
 | Question | Answer | What I would do |
 |---|---|---|
@@ -33,6 +33,11 @@ A 3-page dashboard with a star-schema data model and 27 DAX measures. The `.pbix
 
 ![Inventory and stockouts page of the Power BI dashboard](retail-powerbi-dashboard/screenshots/page2_inventory_stockouts.png)
 
+### 4. [Credit card default risk](credit-default-ml/) – Machine Learning
+Compares three models on 30,000 real customers. The riskiest 20% of customers include 50% of all defaulters. Sex, age, marriage and education are left out of the model.
+
+![Default rate by risk group](credit-default-ml/charts/03_default_by_risk_group.png)
+
 ### Other: [Bus reservation system](python-bus-reservation/) – Python
 A small console app I built to practise classes, file handling and input checks.
 
@@ -42,6 +47,7 @@ A small console app I built to practise classes, file handling and input checks.
 |---|---|
 | SQL: CTEs, `LAG`, `RANK`, joins | [KPI queries](retail-sql-kpi-project/sql/kpis/) |
 | Python: Pandas, Matplotlib, Seaborn, scikit-learn | [Notebook](retail-python-eda-forecast/retail_cleaning_eda_forecast.ipynb) |
+| Machine learning: classification, cross-validation | [Notebook](credit-default-ml/credit_default_ml.ipynb) |
 | Power BI, data modelling and DAX | [Dashboard](retail-powerbi-dashboard/) and [measures](retail-powerbi-dashboard/dax/measures.dax) |
 
 ## Education and courses
