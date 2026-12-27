@@ -17,7 +17,7 @@ Full year 2024, no slicers selected (unless the table says otherwise). Small rou
 | Inventory Turnover | 15.39 |
 | Days of Inventory | 23.8 |
 | Stockout Rate % | 7.57% |
-| Excess Stock Value | ₹2,125,315 |
+| Excess Stock Value | ₹568,357 |
 | Leakage Products | 5 |
 | Discount Lost on Leakage Products | ₹725,563 |
 

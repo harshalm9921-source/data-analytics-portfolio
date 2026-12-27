@@ -170,9 +170,9 @@ SUMX (
         CROSSJOIN ( VALUES ( dim_store[store_id] ), VALUES ( dim_product[product_id] ) ),
         [Days of Supply] > 60
     ),
-    [Avg Inventory Value]
+    [Avg Inventory Value] * ( 1 - DIVIDE ( 60, [Days of Supply] ) )
 )
-// Stock value of product-store pairs holding more than 60 days of supply. Format: Currency (₹), 0 decimals
+// Value of the stock above 60 days of supply, per product-store pair. Format: Currency (₹), 0 decimals
 
 
 // =====================================================================

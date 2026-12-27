@@ -102,7 +102,8 @@ cogs = s.cogs.sum()
 avg_val = inv.groupby("inv_date").value.sum().mean()
 turn = cogs / avg_val
 ps = inv.groupby(["store_id", "product_id"]).agg(a=("closing_stock", "mean"), b=("sold_qty", "mean"), v=("value", "mean"))
-excess = ps[ps.a / ps.b > 60].v.sum()
+dos = ps.a / ps.b  # days of supply; only the part above 60 days is excess
+excess = (ps.v * (1 - 60 / dos))[dos > 60].sum()
 fig = page("Inventory & Stockouts", "Is stock too high (slow moving) or too low (out of stock)?")
 slicers(fig, ["Store", "Category", "Month"])
 cards(fig, [("Avg Inventory Value", lakh(avg_val)), ("Inventory Turnover", f"{turn:.2f}x"),
