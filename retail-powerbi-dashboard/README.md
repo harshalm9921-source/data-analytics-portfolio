@@ -1,5 +1,7 @@
 # Retail Sales, Profitability & Inventory Dashboard (Power BI)
 
+> **Status: in progress.** The data model, DAX measures and page designs are ready. The Power BI report is being built, so the images below are design mockups.
+
 A 3-page Power BI dashboard for a 5-store retail chain (40 products, 2024). It tracks sales and profit, inventory health and stockouts, and the profit lost to discounts.
 
 **Tools:** Power BI Desktop, Power Query, DAX (27 measures + 1 calculated column), star-schema data model
@@ -49,14 +51,12 @@ All formulas are in [`dax/measures.dax`](dax/measures.dax), with comments.
 | ![Page 1](design/page1_sales_profit_overview.png) | ![Page 2](design/page2_inventory_stockouts.png) |
 | ![Page 3](design/page3_discounts_leakage.png) | |
 
-Screenshots of the finished Power BI report go in [`screenshots/`](screenshots/).
-
 ## Key insights
 
 - **Net revenue ₹6.26 crore, profit margin 23.58%.** October revenue grew 30.8%, but margin fell to 22.44% because of festive discounting.
 - **Personal Care** has the best margin (34.70%). **Grocery** has the lowest (14.08%) while bringing 26% of revenue.
 - **Sales with more than 20% discount make a loss** (−0.16% margin). 5 products have a margin below 5%, and ₹7.3 lakh of discount went to them.
-- **Inventory turnover is 15.39x** a year (about 24 days of stock). But 7 products are slow moving (about 80–85 days of stock), and ₹21.3 lakh is locked in excess stock.
+- **Inventory turnover is 15.39x** a year (about 24 days of stock). But 7 products are slow moving (about 80–85 days of stock), and the stock held above 60 days of supply is worth about ₹5.7 lakh.
 - **Stockout rate is 7.57%.** Pune Central (8.80%) and Nagpur City (8.76%) are the worst stores. 7 products are out of stock on 35–47% of days.
 
 ## Check the numbers
@@ -71,9 +71,7 @@ retail-powerbi-dashboard/
 ├── dax/measures.dax         # all DAX measures + calculated column
 ├── theme/retail_theme.json  # Power BI colour theme
 ├── design/                  # planned page layouts (mockups)
-├── screenshots/             # finished dashboard screenshots
 ├── expected_values.md       # numbers to check the DAX against
-├── GUIDE_HINGLISH.md        # step-by-step build guide
 └── scripts/                 # data prep, expected values, mockups (Python)
 ```
 

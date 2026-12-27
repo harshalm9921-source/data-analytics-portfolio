@@ -70,7 +70,7 @@ Results for every query are in `outputs/`.
 
 **Inventory**
 - **7 of 40 products are slow moving** (turnover about 4.3–4.6, roughly 80–85 days of stock), while the rest turn about 31 times a year.
-- 35 product-store pairs hold more than 60 days of stock, locking up about **₹21.3 lakh** in inventory.
+- 35 product-store pairs hold more than 60 days of stock, worth about **₹21.3 lakh** in total. About **₹5.7 lakh** of that is above the 60-day level.
 - Overall **stockout rate is 7.57%**. **Pune Central (8.80%)** and **Nagpur City (8.76%)** are the worst stores.
 - 7 products (Salt, Instant Coffee, Sunflower Oil, Hair Oil, Dishwash Bar, Packaged Water, Cola) are out of stock **35–47% of days**.
 
