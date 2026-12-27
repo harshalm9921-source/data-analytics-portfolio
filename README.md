@@ -28,8 +28,10 @@ Cleans 67,235 messy rows (mixed date formats, duplicates, missing values), explo
 
 ![Forecast compared with actual weekly sales](retail-python-eda-forecast/outputs/charts/07_forecast_vs_actual.png)
 
-### 3. [Sales and inventory dashboard](retail-powerbi-dashboard/) – Power BI *(in progress)*
-The star-schema data model, 27 DAX measures and the design for 3 pages are ready. The Power BI report is being built.
+### 3. [Sales and inventory dashboard](retail-powerbi-dashboard/) – Power BI
+A 3-page dashboard with a star-schema data model and 27 DAX measures. The `.pbix` file is included.
+
+![Inventory and stockouts page of the Power BI dashboard](retail-powerbi-dashboard/screenshots/page2_inventory_stockouts.png)
 
 ### Other: [Bus reservation system](python-bus-reservation/) – Python
 A small console app I built to practise classes, file handling and input checks.
@@ -40,7 +42,7 @@ A small console app I built to practise classes, file handling and input checks.
 |---|---|
 | SQL: CTEs, `LAG`, `RANK`, joins | [KPI queries](retail-sql-kpi-project/sql/kpis/) |
 | Python: Pandas, Matplotlib, Seaborn, scikit-learn | [Notebook](retail-python-eda-forecast/retail_cleaning_eda_forecast.ipynb) |
-| Data modelling and DAX | [Measures](retail-powerbi-dashboard/dax/measures.dax) |
+| Power BI, data modelling and DAX | [Dashboard](retail-powerbi-dashboard/) and [measures](retail-powerbi-dashboard/dax/measures.dax) |
 
 ## Education and courses
 

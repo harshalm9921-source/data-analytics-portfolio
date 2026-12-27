@@ -1,7 +1,5 @@
 # Retail Sales, Profitability & Inventory Dashboard (Power BI)
 
-> **Status: in progress.** The data model, DAX measures and page designs are ready. The Power BI report is being built, so the images below are design mockups.
-
 A 3-page Power BI dashboard for a 5-store retail chain (40 products, 2024). It tracks sales and profit, inventory health and stockouts, and the profit lost to discounts.
 
 **Tools:** Power BI Desktop, Power Query, DAX (27 measures + 1 calculated column), star-schema data model
@@ -44,12 +42,13 @@ All formulas are in [`dax/measures.dax`](dax/measures.dax), with comments.
 | **2. Inventory & Stockouts** | Which products are overstocked (slow moving) and which run out most often? |
 | **3. Discounts & Leakage** | Do discounts pay off? Which products lose money because of discounts? |
 
-**Planned layout** (design mockups drawn in Python before building in Power BI):
+![Sales Overview](screenshots/page1_sales_overview.png)
 
-| | |
-|---|---|
-| ![Page 1](design/page1_sales_profit_overview.png) | ![Page 2](design/page2_inventory_stockouts.png) |
-| ![Page 3](design/page3_discounts_leakage.png) | |
+![Inventory & Stockouts](screenshots/page2_inventory_stockouts.png)
+
+![Discounts & Leakage](screenshots/page3_discounts_leakage.png)
+
+**Open it yourself:** download [`retail_dashboard.pbix`](retail_dashboard.pbix) for Power BI Desktop (the data is inside), or view all pages in [`dashboard.pdf`](dashboard.pdf).
 
 ## Key insights
 
@@ -67,6 +66,9 @@ All formulas are in [`dax/measures.dax`](dax/measures.dax), with comments.
 
 ```
 retail-powerbi-dashboard/
+├── retail_dashboard.pbix    # the Power BI report (data included)
+├── dashboard.pdf            # all 3 pages as PDF
+├── screenshots/             # dashboard screenshots
 ├── data/                    # 5 star-schema CSV files
 ├── dax/measures.dax         # all DAX measures + calculated column
 ├── theme/retail_theme.json  # Power BI colour theme

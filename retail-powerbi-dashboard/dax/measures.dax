@@ -151,14 +151,16 @@ DIVIDE ( [Days in Period], [Inventory Turnover] )
 // Days the average stock would last. Format: Decimal, 1 decimal
 
 Movement Flag =
-SWITCH (
-    TRUE (),
-    ISBLANK ( [Inventory Turnover] ), BLANK (),
-    [Inventory Turnover] < 6, "Slow moving",
-    [Inventory Turnover] > 20, "Fast moving",
-    "Normal"
-)
-// Use with the full year selected (thresholds are yearly turnover)
+VAR YearlyTurnover = CALCULATE ( [Inventory Turnover], ALL ( dim_date ) )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( YearlyTurnover ), BLANK (),
+        YearlyTurnover < 6, "Slow moving",
+        YearlyTurnover > 20, "Fast moving",
+        "Normal"
+    )
+// Always uses full-year turnover, so the flag stays correct when one month is selected
 
 Days of Supply =
 DIVIDE ( AVERAGE ( fact_inventory[closing_stock] ), AVERAGE ( fact_inventory[sold_qty] ) )
